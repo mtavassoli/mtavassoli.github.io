@@ -36,17 +36,18 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .skip{position:absolute;left:-999px}
 .skip:focus{left:16px;top:16px;background:var(--surface);padding:.5rem 1rem;z-index:20}
 
-.shell{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:64px;padding-block:48px 32px}
+.shell{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:56px;padding-block:0 32px}
 
 /* ---- index nav ---- */
-nav.index{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 32px);align-self:start;display:flex;flex-direction:column;gap:28px}
+nav.index{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
 .mark{font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--fg);text-decoration:none}
 .mark i{color:var(--accent)}
-.group{display:flex;flex-direction:column;gap:6px}
+.group{display:flex;flex-wrap:wrap;gap:8px 28px}
 .group .mono{color:var(--muted);text-transform:uppercase}
-.group a{color:var(--fg);text-decoration:none;display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px solid transparent}
+.group a{color:var(--fg);text-decoration:none;font-weight:500;padding:2px 0;border-bottom:2px solid transparent}
 .group a span{color:var(--muted);font-family:var(--f-mono);font-size:.72rem}
-.group a:hover,.group a.on{color:var(--accent);border-bottom-color:var(--line)}
+.group a:hover,.group a.on{color:var(--accent);border-bottom-color:var(--accent)}
 .cv-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.8rem;
   border:1px solid var(--fg);color:var(--fg);text-decoration:none;padding:8px 12px;border-radius:2px;width:max-content}
 .cv-btn:hover{background:var(--fg);color:var(--bg)}
@@ -85,7 +86,7 @@ main{min-width:0;display:flex;flex-direction:column;gap:96px}
 .stat span{color:var(--muted);font-size:.85rem}
 
 /* ---- sections ---- */
-section{scroll-margin-top:32px}
+section{scroll-margin-top:72px}
 .sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:28px;border-top:1px solid var(--line);padding-top:16px}
 .sec-head .mono{color:var(--accent)}
 h2{font-family:var(--f-display);font-weight:400;font-size:clamp(2rem,4vw,2.8rem);line-height:1.05;margin:0;text-wrap:balance}
@@ -164,8 +165,8 @@ footer a{color:var(--muted)}
 
 /* ---- responsive ---- */
 @media (max-width: 900px){
-  .shell{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:24px}
-  nav.index{display:none}
+  .shell{gap:40px}
+  .group{gap:6px 20px;font-size:.95rem}
   .hero{grid-template-columns:minmax(0,1fr)}
   .portrait{max-width:300px}
   .pillars,.edu{grid-template-columns:minmax(0,1fr)}
@@ -206,7 +207,7 @@ footer a{color:var(--muted)}
 
     <!-- ABOUT -->
     <section id="about">
-      <div class="sec-head"><span class="mono">About me</span><h2>I build machine learning that is <i>fair</i>, reliable and ready to use.</h2></div>
+      <div class="sec-head"><span class="mono">About me</span></div>
       <div class="about">
         <p>I'm a Machine Learning Engineer with a PhD in Artificial Intelligence from Université de Toulouse / ANITI. My work sits where three areas meet: <strong>graph machine learning</strong>, <strong>trustworthy and causal ML</strong>, and <strong>LLM-based systems</strong>. I take ideas from a research question to a model that runs, can be tested and gives results you can reproduce.</p>
         <p><strong>Graphs</strong> are the core of my expertise. I build end-to-end pipelines in PyTorch and PyTorch Geometric: graph construction, preprocessing, node classification, contrastive learning and multi-GPU training, on graphs with tens of thousands of nodes and over a million edges. My earlier papers in <em>Neural Networks</em> (2017, 2020) were on how to build good graphs from data and how to train graph convolutional networks with little labelled data.</p>
