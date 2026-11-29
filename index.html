@@ -193,6 +193,7 @@ footer a{color:var(--muted)}
 </head>
 <body>
 
+<span id="top"></span>
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
   <nav class="index" aria-label="Sections">
@@ -205,7 +206,7 @@ footer a{color:var(--muted)}
   </nav>
 
   <div class="layout">
-  <aside class="profile" id="top">
+  <aside class="profile">
     <h1>Mahdi <i>Tavassoli&nbsp;Kejani</i></h1>
     <p class="role">Machine Learning Engineer / Research</p>
     <ul class="facts">
@@ -304,7 +305,7 @@ footer a{color:var(--muted)}
 
     <footer>
       <span class="mono">© 2026 Mahdi Tavassoli Kejani · Toulouse</span>
-      <a class="mono" href="#top">Back to top ↑</a>
+      <a class="mono" href="#top" id="totop">Back to top ↑</a>
     </footer>
   </main>
   </div>
@@ -338,6 +339,9 @@ footer a{color:var(--muted)}
   addEventListener('resize',()=>{build();draw();});
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 })();
+
+/* ---------- back to top ---------- */
+document.getElementById("totop").addEventListener("click",e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
 
 /* ---------- copy email ---------- */
 document.getElementById('copy').addEventListener('click',e=>{
