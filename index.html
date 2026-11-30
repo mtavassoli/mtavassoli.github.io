@@ -213,7 +213,6 @@ footer a{color:var(--muted)}
       <a href="#about">About me</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
-      <a href="#contact">Contact</a>
     </div>
   </nav>
 
@@ -292,15 +291,6 @@ footer a{color:var(--muted)}
       </ul>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="contact">
-      <div class="sec-head"><h2>Let’s <i>talk</i></h2></div>
-      <div class="email-row">
-        <span class="email" id="email">mtk.tavassoli@gmail.com</span>
-        <button class="copy" type="button" id="copy">Copy</button>
-      </div>
-    </section>
-
     <footer>
       <span class="mono">© 2026 Mahdi Tavassoli Kejani · Toulouse</span>
       <a class="mono" href="#top" id="totop">Back to top ↑</a>
@@ -349,15 +339,23 @@ function copyEmail(btn,doneText,selectEl){
   const fallback=()=>{const r=document.createRange();r.selectNodeContents(selectEl);const s=getSelection();s.removeAllRanges();s.addRange(r);};
   try{navigator.clipboard.writeText(EMAIL).then(done).catch(fallback);}catch(err){fallback();}
 }
-document.getElementById('copy').addEventListener('click',e=>copyEmail(e.currentTarget,'Copied',document.getElementById('email')));
 document.querySelectorAll('.mail-copy').forEach(b=>b.addEventListener('click',()=>copyEmail(b,'Copied ✓',b)));
 
 /* ---------- highlight current section in nav ---------- */
 (function(){
   const links=[...document.querySelectorAll('.group a')];
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){
-    links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}}),{rootMargin:'-40% 0px -55% 0px'});
-  document.querySelectorAll('main section').forEach(s=>io.observe(s));
+  const secs=[...document.querySelectorAll('main section')];
+  function update(){
+    const doc=document.documentElement;
+    const atBottom=window.innerHeight+window.scrollY>=doc.scrollHeight-4;
+    let cur=secs[0];
+    if(atBottom){cur=secs[secs.length-1];}
+    else{secs.forEach(s=>{if(s.getBoundingClientRect().top<=window.innerHeight*0.35)cur=s;});}
+    links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id));
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
 })();
 </script>
 </body>
