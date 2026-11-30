@@ -228,7 +228,6 @@ footer a{color:var(--muted)}
       <li><span class="mono">Languages</span>English (C1) · French (A2)</li>
     </ul>
     <ul class="plinks">
-      <li><button class="mail-copy" type="button" title="Copy email address">mtk.tavassoli@gmail.com</button></li>
       <li><a href="https://github.com/mtavassoli">GitHub ↗</a></li>
       <li><a href="https://www.linkedin.com/in/mahdi-tavassoli-kejani/">LinkedIn ↗</a></li>
       <li><a href="https://scholar.google.com/citations?user=0XH7p4QAAAAJ&amp;hl=en">Google Scholar ↗</a></li>
@@ -295,10 +294,9 @@ footer a{color:var(--muted)}
     <!-- CONTACT -->
     <section id="contact" class="contact">
       <div class="sec-head"><h2>Let’s <i>talk</i></h2></div>
-      <div class="elsewhere">
-        <a href="https://www.linkedin.com/in/mahdi-tavassoli-kejani/">LinkedIn ↗</a>
-        <a href="https://scholar.google.com/citations?user=0XH7p4QAAAAJ&amp;hl=en">Google Scholar ↗</a>
-        <a href="https://github.com/mtavassoli">GitHub ↗</a>
+      <div class="email-row">
+        <span class="email" id="email">mtk.tavassoli@gmail.com</span>
+        <button class="copy" type="button" id="copy">Copy</button>
       </div>
     </section>
 
@@ -351,7 +349,7 @@ function copyEmail(btn,doneText,selectEl){
   const fallback=()=>{const r=document.createRange();r.selectNodeContents(selectEl);const s=getSelection();s.removeAllRanges();s.addRange(r);};
   try{navigator.clipboard.writeText(EMAIL).then(done).catch(fallback);}catch(err){fallback();}
 }
-document.querySelectorAll('.mail-copy').forEach(b=>b.addEventListener('click',()=>copyEmail(b,'Copied ✓',b)));
+document.getElementById('copy').addEventListener('click',e=>copyEmail(e.currentTarget,'Copied',document.getElementById('email')));
 
 /* ---------- highlight current section in nav ---------- */
 (function(){
