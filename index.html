@@ -213,6 +213,7 @@ footer a{color:var(--muted)}
       <a href="#about">About me</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
     </div>
   </nav>
 
@@ -291,6 +292,16 @@ footer a{color:var(--muted)}
       </ul>
     </section>
 
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="sec-head"><h2>Let’s <i>talk</i></h2></div>
+      <div class="email-row">
+        <span class="email" id="email">mtk.tavassoli@gmail.com</span>
+        <button class="copy" type="button" id="copy">Copy</button>
+      </div>
+    </section>
+
+
     <footer>
       <span class="mono">© 2026 Mahdi Tavassoli Kejani · Toulouse</span>
       <a class="mono" href="#top" id="totop">Back to top ↑</a>
@@ -340,6 +351,7 @@ function copyEmail(btn,doneText,selectEl){
   try{navigator.clipboard.writeText(EMAIL).then(done).catch(fallback);}catch(err){fallback();}
 }
 document.querySelectorAll('.mail-copy').forEach(b=>b.addEventListener('click',()=>copyEmail(b,'Copied ✓',b)));
+document.getElementById('copy').addEventListener('click',e=>copyEmail(e.currentTarget,'Copied',document.getElementById('email')));
 
 /* ---------- highlight current section in nav ---------- */
 (function(){
