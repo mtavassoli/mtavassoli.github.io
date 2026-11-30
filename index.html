@@ -177,7 +177,7 @@ p{margin:0}
 .email-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0 28px}
 .email{font-family:var(--f-display);font-size:clamp(1.4rem,3.4vw,2rem);word-break:break-all}
 .copy{font-family:var(--f-mono);font-size:.78rem;padding:6px 12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;border-radius:2px}
-.elsewhere{display:flex;flex-wrap:wrap;gap:10px 28px}
+.elsewhere{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px;font-size:1.1rem}
 .elsewhere a{text-decoration:none;font-weight:500}
 
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted)}
@@ -295,9 +295,10 @@ footer a{color:var(--muted)}
     <!-- CONTACT -->
     <section id="contact" class="contact">
       <div class="sec-head"><h2>Let’s <i>talk</i></h2></div>
-      <div class="email-row">
-        <span class="email" id="email">mtk.tavassoli@gmail.com</span>
-        <button class="copy" type="button" id="copy">Copy</button>
+      <div class="elsewhere">
+        <a href="https://www.linkedin.com/in/mahdi-tavassoli-kejani/">LinkedIn ↗</a>
+        <a href="https://scholar.google.com/citations?user=0XH7p4QAAAAJ&amp;hl=en">Google Scholar ↗</a>
+        <a href="https://github.com/mtavassoli">GitHub ↗</a>
       </div>
     </section>
 
@@ -351,7 +352,6 @@ function copyEmail(btn,doneText,selectEl){
   try{navigator.clipboard.writeText(EMAIL).then(done).catch(fallback);}catch(err){fallback();}
 }
 document.querySelectorAll('.mail-copy').forEach(b=>b.addEventListener('click',()=>copyEmail(b,'Copied ✓',b)));
-document.getElementById('copy').addEventListener('click',e=>copyEmail(e.currentTarget,'Copied',document.getElementById('email')));
 
 /* ---------- highlight current section in nav ---------- */
 (function(){
