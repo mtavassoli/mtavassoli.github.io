@@ -54,6 +54,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .plinks{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .plinks a{text-decoration:none;font-weight:500}
 .plinks a:hover{text-decoration:underline}
+.mail-copy{background:none;border:0;padding:0;font:inherit;font-weight:500;color:var(--accent);cursor:pointer;text-align:left;word-break:break-all}
+.mail-copy:hover{text-decoration:underline}
+.email{user-select:all}
 
 /* ---- index nav ---- */
 nav.index{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:14px}
@@ -225,7 +228,7 @@ footer a{color:var(--muted)}
       <li><span class="mono">Languages</span>English (C1) · French (A2)</li>
     </ul>
     <ul class="plinks">
-      <li><a href="mailto:mtk.tavassoli@gmail.com">Email</a></li>
+      <li><button class="mail-copy" type="button" title="Copy email address">mtk.tavassoli@gmail.com</button></li>
       <li><a href="https://github.com/mtavassoli">GitHub ↗</a></li>
       <li><a href="https://www.linkedin.com/in/mahdi-tavassoli-kejani/">LinkedIn ↗</a></li>
       <li><a href="https://scholar.google.com/citations?user=0XH7p4QAAAAJ&amp;hl=en">Google Scholar ↗</a></li>
@@ -293,7 +296,7 @@ footer a{color:var(--muted)}
     <section id="contact" class="contact">
       <div class="sec-head"><h2>Let’s <i>talk</i></h2></div>
       <div class="email-row">
-        <a class="email" href="mailto:mtk.tavassoli@gmail.com" id="email">mtk.tavassoli@gmail.com</a>
+        <span class="email" id="email">mtk.tavassoli@gmail.com</span>
         <button class="copy" type="button" id="copy">Copy</button>
       </div>
     </section>
@@ -339,11 +342,15 @@ footer a{color:var(--muted)}
 document.getElementById("totop").addEventListener("click",e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
 
 /* ---------- copy email ---------- */
-document.getElementById('copy').addEventListener('click',e=>{
-  const b=e.currentTarget,t=document.getElementById('email').textContent;
-  navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600);})
-  .catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('email'));const s=getSelection();s.removeAllRanges();s.addRange(r);});
-});
+const EMAIL='mtk.tavassoli@gmail.com';
+function copyEmail(btn,doneText,selectEl){
+  const orig=btn.textContent;
+  const done=()=>{btn.textContent=doneText;setTimeout(()=>btn.textContent=orig,1600);};
+  const fallback=()=>{const r=document.createRange();r.selectNodeContents(selectEl);const s=getSelection();s.removeAllRanges();s.addRange(r);};
+  try{navigator.clipboard.writeText(EMAIL).then(done).catch(fallback);}catch(err){fallback();}
+}
+document.getElementById('copy').addEventListener('click',e=>copyEmail(e.currentTarget,'Copied',document.getElementById('email')));
+document.querySelectorAll('.mail-copy').forEach(b=>b.addEventListener('click',()=>copyEmail(b,'Copied ✓',b)));
 
 /* ---------- highlight current section in nav ---------- */
 (function(){
