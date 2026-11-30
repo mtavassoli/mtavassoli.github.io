@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mahdi Tavassoli Kejani</title>
 <meta name="description" content="Mahdi Tavassoli Kejani: Machine Learning Engineer, PhD in AI. Graph neural networks, fairness, LLM agents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%2316707f%27/%3E%3Ctext x=%2732%27 y=%2744%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2734%27 fill=%27white%27%3EMT%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mtavassoli.github.io/">
+<meta property="og:title" content="Mahdi Tavassoli Kejani">
+<meta property="og:description" content="Machine Learning Engineer / Research. Graph neural networks, fairness and LLM agents. PhD in AI, Université de Toulouse / ANITI.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mahdi Tavassoli Kejani">
+<meta name="twitter:description" content="Machine Learning Engineer / Research. Graph neural networks, fairness and LLM agents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -230,16 +238,11 @@ footer a{color:var(--muted)}
     <section id="about">
       <div class="sec-head"><span class="mono">About me</span></div>
       <div class="about">
-        <p>I'm a Machine Learning Engineer with a PhD in AI from Université de Toulouse / ANITI. I work on <strong>graph machine learning</strong>, <strong>fairness and causal ML</strong>, and <strong>LLM-based systems</strong>, and I take ideas from a research question to a model that runs in the real world.</p>
-        <p>My PhD focused on <strong>bias in graph neural networks</strong>. Using a counterfactual approach, I developed <strong>HSCCAF</strong>, which reduces the demographic-parity gap by up to 40% over the previous state of the art while keeping accuracy competitive (<strong>IEEE SaTML 2026</strong>). I build GNN pipelines in PyTorch Geometric on graphs with over a million edges, and I also built an LLM agent (LangChain, Llama 4, MCP) that answers plain-language questions about graph data.</p>
-        <p>Before my PhD, I spent <strong>more than ten years as a software engineer</strong>, writing production code in C, C++, Python and Java with TDD, CI/CD and Docker. That is why my ML work is clean, tested and reproducible.</p>
+        <p>I'm a Machine Learning Engineer working on <strong>graph machine learning</strong>, <strong>fairness and causal ML</strong>, and <strong>LLM-based systems</strong>. I turn research ideas into models that work in production.</p>
+        <p>My PhD focused on <strong>bias in graph neural networks</strong>. Using a counterfactual approach, I developed <strong>HSCCAF</strong>, which reduces the demographic-parity gap by up to 40% over the previous state of the art while keeping accuracy competitive (<strong>IEEE SaTML 2026</strong>). I build GNN pipelines in PyTorch Geometric on graphs with over a million edges.</p>
+        <p>On the LLM side, I built an agent with LangChain, Llama 4 and MCP tool calling that answers plain-language questions about graph data.</p>
+        <p>Before my PhD, I spent <strong>more than ten years as a software engineer</strong>, writing production code in C, C++, Python and Java, including Linux kernel development. I bring those engineering habits to ML: testing, CI/CD, Docker and reproducible experiments.</p>
       </div>
-      <ul class="bring">
-        <li><span class="mono">PyTorch Geometric · GNNs</span><h3>Graph machine learning</h3><p class="muted">Graph construction, node classification, contrastive and geometric deep learning.</p></li>
-        <li><span class="mono">fairness · causality</span><h3>Trustworthy ML</h3><p class="muted">Bias detection and mitigation, counterfactual fairness, causal modelling.</p></li>
-        <li><span class="mono">LangChain · MCP · RAG</span><h3>LLMs and agents</h3><p class="muted">Tool-calling agents, retrieval, vector databases, LoRA fine-tuning.</p></li>
-        <li><span class="mono">Python · C/C++ · Java · Linux</span><h3>Software engineering</h3><p class="muted">10+ years in industry: TDD, integration testing, CI/CD, Docker, Ansible.</p></li>
-      </ul>
     </section>
 
     <!-- NEWS -->
@@ -260,9 +263,8 @@ footer a{color:var(--muted)}
           <span class="yr">2026</span>
           <div>
             <h3>Homophily-aware Supervised Contrastive Counterfactual Augmented Fair GNN</h3>
-            <p class="muted">M. Tavassoli Kejani, et al.</p>
+            <p class="muted"><strong>M. Tavassoli Kejani</strong>, F. Dornaika, C. Laclau, J.-M. Loubes</p>
             <p class="venue">IEEE SaTML 2026 · Conference on Secure and Trustworthy Machine Learning</p>
-            <details><summary>Abstract</summary><p>HSCCAF combines homophily-aware supervised contrastive learning with counterfactual fairness constraints. On Credit Defaulter it reduces the demographic-parity gap by up to 40% compared with CAF while keeping accuracy competitive.</p></details>
             <div class="links"><a href="https://arxiv.org/abs/2604.02342">arXiv ↗</a></div>
           </div>
         </li>
@@ -270,7 +272,7 @@ footer a{color:var(--muted)}
           <span class="yr">2020</span>
           <div>
             <h3>Graph Convolution Networks with Manifold Regularization for Semi-Supervised Learning</h3>
-            <p class="muted">M. Tavassoli Kejani, et al.</p>
+            <p class="muted"><strong>M. Tavassoli Kejani</strong>, F. Dornaika, H. Talebi</p>
             <p class="venue">Neural Networks (Elsevier), 2020</p>
             <div class="links"><a href="https://www.sciencedirect.com/science/article/pii/S0893608020301362">ScienceDirect ↗</a></div>
           </div>
@@ -279,7 +281,7 @@ footer a{color:var(--muted)}
           <span class="yr">2017</span>
           <div>
             <h3>Graph Construction using Adaptive Local Hybrid Coding Scheme</h3>
-            <p class="muted">M. Tavassoli Kejani, et al.</p>
+            <p class="muted">F. Dornaika, <strong>M. Tavassoli Kejani</strong>, A. Bosaghzadeh</p>
             <p class="venue">Neural Networks (Elsevier), 2017</p>
             <div class="links"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0893608017301831">ScienceDirect ↗</a></div>
           </div>
@@ -290,15 +292,10 @@ footer a{color:var(--muted)}
     <!-- CONTACT -->
     <section id="contact" class="contact">
       <div class="sec-head"><h2>Let’s <i>talk</i></h2></div>
-      <p class="muted" style="max-width:60ch">I'm open to Machine Learning Engineer and applied research roles in France and abroad. Email is the fastest way to reach me.</p>
       <div class="email-row">
         <a class="email" href="mailto:mtk.tavassoli@gmail.com" id="email">mtk.tavassoli@gmail.com</a>
         <button class="copy" type="button" id="copy">Copy</button>
       </div>
-      <div class="elsewhere">
-        <a href="https://www.linkedin.com/in/mahdi-tavassoli-kejani/">LinkedIn ↗</a>
-        <a href="https://scholar.google.com/citations?user=0XH7p4QAAAAJ&amp;hl=en">Google Scholar ↗</a>
-        <a href="https://github.com/mtavassoli">GitHub ↗</a>      </div>
     </section>
 
     <footer>
